@@ -1,0 +1,71 @@
+package com.ArrayProgramsSearching;
+
+import java.util.Scanner;
+
+/*
+Problem:
+Binary Search
+
+Approach:
+1. Binary Search works only on sorted arrays
+2. Initialize low and high indexes
+3. Find middle element
+4. Compare middle element with key
+5. If key is greater, search right half
+6. If key is smaller, search left half
+7. Repeat until element is found or search space becomes empty
+
+Time Complexity:
+Best Case  : O(1)
+Worst Case : O(log n)
+
+Space Complexity:
+O(1)
+*/
+
+public class BinarySearch {
+
+	public static void main(String[] args) {
+		Scanner sc = new Scanner(System.in);
+		System.out.println("Enter array size");
+		int n = sc.nextInt();
+		
+		int[] arr = new int[n];
+
+		System.out.println("Enter array elements in sorted order");
+		for(int i = 0; i < arr.length; i++) {
+			arr[i] = sc.nextInt();
+		}
+
+		System.out.println("Enter search element");
+		int key = sc.nextInt();
+		int low = 0;
+		int high = arr.length - 1;
+		int index = -1;
+
+		// Binary Search
+		while(low <= high) {
+			int mid = low + (high - low) / 2;
+			if(arr[mid] == key) {
+				index = mid;
+				break;
+			}
+			else if(key > arr[mid]) {
+				low = mid + 1;
+			}
+			else {
+				high = mid - 1;
+			}
+		}
+
+		// Output
+		if(index != -1) {
+			System.out.println("Element found at index: " + index);
+		}
+		else {
+			System.out.println("Element not found");
+		}
+
+		sc.close();
+	}
+}
